@@ -22,6 +22,7 @@ const jsFiles = [
     { input: 'js/main-portfolio.js', output: 'dist/js/main-portfolio.min.js' },
     { input: 'js/browser-check.js', output: 'dist/js/browser-check.min.js' },
     { input: 'js/ga4-init.js', output: 'dist/js/ga4-init.min.js' },
+    { input: 'js/constants.js', output: 'dist/js/constants.min.js' },
 ];
 
 // Get all module files
@@ -63,29 +64,29 @@ async function minifyFile({ input, output }) {
     let result;
     try {
         result = await minify(code, {
-        module: true,
-        ecma: 2020,
-        compress: {
-            dead_code: true,
-            drop_console: false, // Keep console for errors, we already removed localhost ones
-            drop_debugger: true,
-            unused: false, // Disable to avoid breaking exports
-            warnings: false
-        },
-        mangle: {
-            toplevel: false, // Don't mangle exports
-            keep_classnames: true,
-            keep_fnames: true,
-            reserved: ['ImageLoader', 'KeyboardNavigation', 'MobileMenu', 'PortfolioCarousel', 'TestimonialsCarousel', 'PortfolioModal', 'PortfolioFilter', 'BackToTop', 'portfolioData']
-        },
-        format: {
-            comments: false,
-            ecma: 2020
-        },
-        parse: {
-            // Better handling of template literals and edge cases
-            ecma: 2020
-        }
+            module: true,
+            ecma: 2020,
+            compress: {
+                dead_code: true,
+                drop_console: false, // Keep console for errors, we already removed localhost ones
+                drop_debugger: true,
+                unused: false, // Disable to avoid breaking exports
+                warnings: false
+            },
+            mangle: {
+                toplevel: false, // Don't mangle exports
+                keep_classnames: true,
+                keep_fnames: true,
+                reserved: ['ImageLoader', 'KeyboardNavigation', 'MobileMenu', 'PortfolioCarousel', 'TestimonialsCarousel', 'PortfolioModal', 'PortfolioFilter', 'BackToTop', 'portfolioData']
+            },
+            format: {
+                comments: false,
+                ecma: 2020
+            },
+            parse: {
+                // Better handling of template literals and edge cases
+                ecma: 2020
+            }
         });
     } catch (error) {
         console.error(`  ✗ Error minifying ${input}:`);
@@ -125,5 +126,5 @@ for (const file of allFiles) {
 
 console.log('');
 console.log(`📊 Total: ${(totalOriginalSize / 1024).toFixed(2)} KB → ${(totalMinifiedSize / 1024).toFixed(2)} KB`);
-console.log(`   Savings: ${(totalOriginalSize - totalMinifiedSize / 1024).toFixed(2)} KB (${((1 - totalMinifiedSize / totalOriginalSize) * 100).toFixed(1)}% reduction)`);
+console.log(`   Savings: ${((totalOriginalSize - totalMinifiedSize) / 1024).toFixed(2)} KB (${((1 - totalMinifiedSize / totalOriginalSize) * 100).toFixed(1)}% reduction)`);
 console.log('✅ JavaScript minification complete!\n');
