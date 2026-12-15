@@ -44,3 +44,6 @@ tests/screenshots/
 # Server logs (from development server)
 server.log
 *.log.*.mcp.local.json
+
+# Claude Code local settings (machine-specific)
+.claude/settings.local.json
